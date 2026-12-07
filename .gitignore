@@ -35,3 +35,6 @@ secrets/
 # arquivos temporários
 *.log
 *.swp
+
+# gravações originais (pesadas demais para o GitHub)
+docs/*.mov

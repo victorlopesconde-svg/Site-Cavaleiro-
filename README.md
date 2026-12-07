@@ -2,6 +2,12 @@
 
 Landing page imersiva com dois efeitos visuais interativos: uma **revelação líquida em WebGL** e um **hero em parallax de 5 camadas**. Feita com [Astro](https://astro.build) e TypeScript, sem bibliotecas de animação externas.
 
+## 🎬 Demonstração
+
+![Demonstração do Site Cavaleiro](docs/demo.gif)
+
+[▶️ Ver em MP4 (melhor qualidade)](docs/demo.mp4)
+
 ## ✨ Destaques
 
 ### Dobra 1 — Liquid Reveal (WebGL)
