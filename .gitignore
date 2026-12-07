@@ -13,12 +13,25 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
+# environment variables e segredos
 .env
-.env.production
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# configurações locais de ferramentas de IA / editor
+.claude/
+.vscode/settings.json
 
 # macOS-specific files
 .DS_Store
 
 # jetbrains setting folder
 .idea/
+
+# arquivos temporários
+*.log
+*.swp

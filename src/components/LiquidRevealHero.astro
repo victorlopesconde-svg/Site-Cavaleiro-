@@ -1,0 +1,115 @@
+---
+import type { ImageAlignment } from '../utils/LiquidReveal';
+import LiquidCursor from './LiquidCursor.astro';
+
+interface Props {
+  imageA?: string;
+  imageB?: string;
+  alignB?: ImageAlignment;
+}
+
+const {
+  imageA = '/imagens/homem-cutout.png',
+  imageB = '/imagens/cavaleiro-cutout.png',
+  // Calibrado para as imagens padrão: topo do elmo no topo do cabelo, viseira nos olhos,
+  // gorjal na gola e ombreiras nos ombros.
+  alignB = {
+    anchorA: { x: 512 / 1024, y: 14 / 559 },
+    anchorB: { x: 516 / 1024, y: 97 / 559 },
+    scale: 1.42,
+  },
+} = Astro.props;
+---
+
+<div 
+  id="liquid-hero" 
+  class="liquid-hero" 
+  data-image-a={imageA} 
+  data-image-b={imageB}
+  data-align-b={JSON.stringify(alignB)}
+>
+  <canvas 
+    id="liquid-canvas" 
+    aria-label="Efeito interativo WebGL de revelação por hover líquido"
+  ></canvas>
+
+  <LiquidCursor />
+
+  <noscript>
+    <img src={imageA} alt="Imagem de fundo" class="fallback-img" />
+  </noscript>
+</div>
+
+<script>
+  import { LiquidReveal } from '../utils/LiquidReveal';
+
+  function initLiquidReveal() {
+    const container = document.getElementById('liquid-hero');
+    const canvas = document.getElementById('liquid-canvas') as HTMLCanvasElement;
+
+    if (!container || !canvas) return;
+
+    const imageAUrl = container.dataset.imageA || '/imagens/homem-cutout.png';
+    const imageBUrl = container.dataset.imageB || '/imagens/cavaleiro-cutout.png';
+
+    const alignB = container.dataset.alignB ? JSON.parse(container.dataset.alignB) : undefined;
+
+    const effect = new LiquidReveal({
+      canvas,
+      container,
+      imageAUrl,
+      imageBUrl,
+      alignB,
+    });
+
+    // Clean up on Astro page transitions
+    document.addEventListener('astro:before-swap', () => {
+      effect.destroy();
+    }, { once: true });
+  }
+
+  // Initial load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLiquidReveal);
+  } else {
+    initLiquidReveal();
+  }
+</script>
+
+<style>
+  .liquid-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #0b0c10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  /* Canvas styling */
+  #liquid-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+  }
+
+  .fallback-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Fallback se WebGL não for suportado */
+  :global(.webgl-fallback) #liquid-canvas {
+    display: none;
+  }
+</style>

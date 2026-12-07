@@ -1,11 +1,26 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import LiquidRevealHero from '../components/LiquidRevealHero.astro';
+import ParallaxHero from '../components/ParallaxHero.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Site Cavaleiro - Liquid Reveal & 3D Parallax">
+	<main>
+		<!-- Dobra 1: Efeito Liquid Reveal WebGL -->
+		<LiquidRevealHero 
+			imageA="/imagens/homem-cutout.png"
+			imageB="/imagens/cavaleiro-cutout.png"
+		/>
+
+		<!-- Dobra 2: Hero em parallax com 5 camadas -->
+		<ParallaxHero />
+	</main>
 </Layout>
+
+<style>
+	main {
+		width: 100%;
+		background: #05070c;
+		overflow-x: hidden;
+	}
+</style>
